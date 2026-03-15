@@ -1,0 +1,778 @@
+/* ============================================================
+   CHRONO LUXE — Luxury Watch Display
+   ============================================================ */
+
+/* ── Reset & base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Gold palette */
+  --gold-light:   #f5e6c8;
+  --gold-mid:     #c9a84c;
+  --gold-deep:    #8b6914;
+  --gold-dark:    #5c3d0a;
+
+  /* Steel palette */
+  --steel-light:  #e8eaed;
+  --steel-mid:    #9ba3af;
+  --steel-deep:   #4b5563;
+  --steel-dark:   #1f2937;
+
+  /* Rose gold palette */
+  --rose-light:   #f8ddd5;
+  --rose-mid:     #c9785a;
+  --rose-deep:    #8b3a20;
+  --rose-dark:    #5c2010;
+
+  /* Platinum palette */
+  --plat-light:   #f0f1f3;
+  --plat-mid:     #b4b8be;
+  --plat-deep:    #6b7280;
+  --plat-dark:    #374151;
+
+  /* Dial themes */
+  --dial-midnight-0: #1a1a2e;
+  --dial-midnight-1: #0d0d1a;
+  --dial-midnight-2: #080810;
+
+  --dial-onyx-0:   #111111;
+  --dial-onyx-1:   #080808;
+  --dial-onyx-2:   #040404;
+
+  --dial-ivory-0:  #f2ead8;
+  --dial-ivory-1:  #e8dcc4;
+  --dial-ivory-2:  #d4c8a8;
+
+  --dial-emerald-0:#0a2e18;
+  --dial-emerald-1:#051a0d;
+  --dial-emerald-2:#020f07;
+
+  --dial-burgundy-0:#2e0a14;
+  --dial-burgundy-1:#1a0508;
+  --dial-burgundy-2:#0f0204;
+
+  /* Active bezel */
+  --bez-light: var(--gold-light);
+  --bez-mid:   var(--gold-mid);
+  --bez-deep:  var(--gold-deep);
+  --bez-dark:  var(--gold-dark);
+
+  /* UI */
+  --bg:        #06060f;
+  --surface:   rgba(255,255,255,0.04);
+  --border:    rgba(201,168,76,0.15);
+  --text:      #e8dcc4;
+  --text-dim:  rgba(232,220,196,0.5);
+  --accent:    var(--gold-mid);
+
+  /* Animation */
+  --transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+/* ── Ambient background orbs ── */
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+  animation: orb-drift 20s ease-in-out infinite alternate;
+}
+
+.bg-orb--1 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+  top: -10%;
+  left: -10%;
+  animation-delay: 0s;
+}
+
+.bg-orb--2 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(100,80,200,0.06) 0%, transparent 70%);
+  bottom: 10%;
+  right: -5%;
+  animation-delay: -7s;
+}
+
+.bg-orb--3 {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(201,168,76,0.05) 0%, transparent 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation-delay: -14s;
+}
+
+@keyframes orb-drift {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(30px, 20px) scale(1.1); }
+}
+
+/* ── App shell ── */
+.app {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 2rem 1rem 3rem;
+  gap: 2rem;
+}
+
+/* ── Header ── */
+.header {
+  text-align: center;
+  padding-top: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  letter-spacing: 0.3em;
+}
+
+.brand__name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 300;
+  color: var(--gold-light);
+  text-transform: uppercase;
+}
+
+.brand__diamond {
+  color: var(--gold-mid);
+  font-size: 0.6rem;
+  opacity: 0.7;
+}
+
+.brand__tagline {
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  margin-top: 0.4rem;
+}
+
+/* ── Main ── */
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+  width: 100%;
+  max-width: 900px;
+}
+
+/* ── Watch stage (casing + strap) ── */
+.watch-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: clamp(260px, 55vw, 420px);
+  filter: drop-shadow(0 30px 60px rgba(0,0,0,0.8));
+  transition: var(--transition);
+}
+
+.watch-stage:hover {
+  filter: drop-shadow(0 40px 80px rgba(0,0,0,0.9)) drop-shadow(0 0 40px rgba(201,168,76,0.12));
+  transform: translateY(-4px);
+}
+
+/* Straps */
+.strap {
+  width: 70%;
+  background: linear-gradient(
+    90deg,
+    #1a0e05 0%,
+    #2d1a08 15%,
+    #3d2410 30%,
+    #2d1a08 50%,
+    #3d2410 70%,
+    #2d1a08 85%,
+    #1a0e05 100%
+  );
+  border-radius: 4px;
+  position: relative;
+  z-index: 0;
+}
+
+.strap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 6px,
+    rgba(255,255,255,0.03) 6px,
+    rgba(255,255,255,0.03) 7px
+  );
+  border-radius: inherit;
+}
+
+.strap--top {
+  height: 80px;
+  border-radius: 4px 4px 0 0;
+  box-shadow: inset 0 -1px 0 rgba(255,255,255,0.05);
+}
+
+.strap--bottom {
+  height: 100px;
+  border-radius: 0 0 12px 12px;
+}
+
+/* Buckle hint on bottom strap */
+.strap--bottom::after {
+  content: '';
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 14px;
+  border: 2px solid rgba(201,168,76,0.35);
+  border-radius: 3px;
+}
+
+/* Watch casing */
+.watch-casing {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--bez-light) 0%, var(--bez-mid) 30%, var(--bez-deep) 60%, var(--bez-dark) 100%);
+  padding: 8px;
+  box-shadow:
+    0 0 0 1px var(--bez-dark),
+    inset 0 2px 4px rgba(255,255,255,0.3),
+    inset 0 -2px 4px rgba(0,0,0,0.5),
+    0 20px 60px rgba(0,0,0,0.7),
+    0 0 80px rgba(0,0,0,0.4);
+  transition: background var(--transition), box-shadow var(--transition);
+}
+
+/* Crown (winding knob) */
+.crown {
+  position: absolute;
+  background: linear-gradient(135deg, var(--bez-light), var(--bez-mid), var(--bez-deep));
+  border-radius: 3px;
+}
+
+.crown--right {
+  right: -14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 28px;
+  box-shadow: 2px 0 4px rgba(0,0,0,0.5), inset 1px 0 2px rgba(255,255,255,0.3);
+}
+
+.crown--top {
+  display: none; /* only show on certain designs */
+}
+
+/* Pusher buttons */
+.pusher {
+  position: absolute;
+  right: -10px;
+  width: 10px;
+  height: 14px;
+  background: linear-gradient(135deg, var(--bez-light), var(--bez-deep));
+  border-radius: 2px;
+  box-shadow: 2px 0 3px rgba(0,0,0,0.4);
+}
+
+.pusher--top {
+  top: 28%;
+}
+
+.pusher--bottom {
+  top: 62%;
+}
+
+/* Crystal */
+.watch-crystal {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #000;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+}
+
+/* SVG Watch face */
+.watch-face {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Text styles within SVG */
+.brand-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 3px;
+  fill: #c9a84c;
+  text-transform: uppercase;
+}
+
+.brand-sub {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 7px;
+  font-weight: 300;
+  letter-spacing: 2.5px;
+  fill: rgba(201,168,76,0.5);
+  text-transform: uppercase;
+}
+
+.date-text {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  fill: #c9a84c;
+}
+
+.roman-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  fill: #c9a84c;
+  dominant-baseline: central;
+  text-anchor: middle;
+}
+
+/* ── Digital panel ── */
+.digital-panel {
+  text-align: center;
+}
+
+.digital-time {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  color: var(--gold-light);
+  text-shadow: 0 0 30px rgba(201,168,76,0.3);
+  line-height: 1;
+  transition: color var(--transition);
+}
+
+.digital-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.ampm {
+  color: var(--gold-mid);
+}
+
+.separator {
+  color: var(--border);
+}
+
+/* ── Controls ── */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.5rem;
+  justify-content: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem 2.5rem;
+  width: 100%;
+  max-width: 680px;
+  backdrop-filter: blur(10px);
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.control-group--inline {
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+}
+
+.control-label {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Theme buttons */
+.theme-buttons {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.theme-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+
+.theme-btn:hover {
+  transform: scale(1.15);
+}
+
+.theme-btn.active {
+  border-color: var(--gold-mid);
+  box-shadow: 0 0 0 3px rgba(201,168,76,0.2);
+}
+
+.theme-btn--midnight { background: radial-gradient(circle at 35% 35%, #1a1a2e, #08081a); }
+.theme-btn--onyx     { background: radial-gradient(circle at 35% 35%, #222, #050505); }
+.theme-btn--ivory    { background: radial-gradient(circle at 35% 35%, #f2ead8, #d4c8a8); }
+.theme-btn--emerald  { background: radial-gradient(circle at 35% 35%, #0d3d1e, #020f07); }
+.theme-btn--burgundy { background: radial-gradient(circle at 35% 35%, #3d1220, #0f0204); }
+
+/* Bezel buttons */
+.bezel-buttons {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.bezel-btn {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 0.35rem 0.7rem;
+  background: transparent;
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 4px;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.bezel-btn:hover {
+  border-color: var(--gold-mid);
+  color: var(--gold-mid);
+}
+
+.bezel-btn.active {
+  background: rgba(201,168,76,0.12);
+  border-color: var(--gold-mid);
+  color: var(--gold-light);
+}
+
+/* Numeral buttons */
+.numeral-buttons {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.numeral-btn {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 0.35rem 0.7rem;
+  background: transparent;
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 4px;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.numeral-btn:hover {
+  border-color: var(--gold-mid);
+  color: var(--gold-mid);
+}
+
+.numeral-btn.active {
+  background: rgba(201,168,76,0.12);
+  border-color: var(--gold-mid);
+  color: var(--gold-light);
+}
+
+/* Timezone select */
+.timezone-wrapper {
+  position: relative;
+}
+
+.timezone-wrapper::after {
+  content: '▾';
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gold-mid);
+  pointer-events: none;
+  font-size: 0.7rem;
+}
+
+.timezone-select {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  padding: 0.4rem 2rem 0.4rem 0.8rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(201,168,76,0.25);
+  border-radius: 6px;
+  color: var(--text);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+  transition: border-color 0.2s;
+  min-width: 160px;
+}
+
+.timezone-select:hover,
+.timezone-select:focus {
+  border-color: var(--gold-mid);
+}
+
+.timezone-select option {
+  background: #1a1a2e;
+  color: var(--text);
+}
+
+/* Toggle switch */
+.toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle__track {
+  display: block;
+  width: 40px;
+  height: 22px;
+  border-radius: 11px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(201,168,76,0.2);
+  transition: background 0.3s, border-color 0.3s;
+  position: relative;
+}
+
+.toggle input:checked + .toggle__track {
+  background: rgba(201,168,76,0.25);
+  border-color: var(--gold-mid);
+}
+
+.toggle__thumb {
+  position: absolute;
+  left: 3px;
+  top: 50%;
+  transform: translateY(-50%) translateX(0);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--text-dim);
+  transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), background 0.3s;
+  pointer-events: none;
+}
+
+.toggle input:checked ~ .toggle__thumb {
+  transform: translateY(-50%) translateX(18px);
+  background: var(--gold-mid);
+}
+
+/* ── Footer ── */
+.footer {
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+/* ── Bezel theme classes on casing ── */
+.watch-casing.bezel--gold {
+  --bez-light: var(--gold-light);
+  --bez-mid:   var(--gold-mid);
+  --bez-deep:  var(--gold-deep);
+  --bez-dark:  var(--gold-dark);
+  background: linear-gradient(145deg, var(--gold-light) 0%, var(--gold-mid) 30%, var(--gold-deep) 60%, var(--gold-dark) 100%);
+}
+
+.watch-casing.bezel--silver {
+  --bez-light: var(--steel-light);
+  --bez-mid:   var(--steel-mid);
+  --bez-deep:  var(--steel-deep);
+  --bez-dark:  var(--steel-dark);
+  background: linear-gradient(145deg, var(--steel-light) 0%, var(--steel-mid) 30%, var(--steel-deep) 60%, var(--steel-dark) 100%);
+}
+
+.watch-casing.bezel--rose {
+  --bez-light: var(--rose-light);
+  --bez-mid:   var(--rose-mid);
+  --bez-deep:  var(--rose-deep);
+  --bez-dark:  var(--rose-dark);
+  background: linear-gradient(145deg, var(--rose-light) 0%, var(--rose-mid) 30%, var(--rose-deep) 60%, var(--rose-dark) 100%);
+}
+
+.watch-casing.bezel--platinum {
+  --bez-light: var(--plat-light);
+  --bez-mid:   var(--plat-mid);
+  --bez-deep:  var(--plat-deep);
+  --bez-dark:  var(--plat-dark);
+  background: linear-gradient(145deg, var(--plat-light) 0%, var(--plat-mid) 30%, var(--plat-deep) 60%, var(--plat-dark) 100%);
+}
+
+/* ── Dial theme classes ── */
+[data-dial="midnight"] #watchFace { --d0: #1a1a2e; --d1: #0d0d1a; --d2: #080810; }
+[data-dial="onyx"]     #watchFace { --d0: #111111; --d1: #080808; --d2: #040404; }
+[data-dial="ivory"]    #watchFace { --d0: #f2ead8; --d1: #e8dcc4; --d2: #d4c8a8; }
+[data-dial="emerald"]  #watchFace { --d0: #0a2e18; --d1: #051a0d; --d2: #020f07; }
+[data-dial="burgundy"] #watchFace { --d0: #2e0a14; --d1: #1a0508; --d2: #0f0204; }
+
+/* Ivory dial — invert hand and text colours */
+.watch-stage.dial--ivory .brand-text,
+.watch-stage.dial--ivory .roman-text {
+  fill: #5c3d0a;
+}
+.watch-stage.dial--ivory .brand-sub {
+  fill: rgba(92,61,10,0.5);
+}
+.watch-stage.dial--ivory .date-text {
+  fill: #8b6914;
+}
+
+/* ── Hover glow pulse ── */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 1px var(--bez-dark), inset 0 2px 4px rgba(255,255,255,0.3), inset 0 -2px 4px rgba(0,0,0,0.5), 0 20px 60px rgba(0,0,0,0.7), 0 0 80px rgba(0,0,0,0.4); }
+  50%       { box-shadow: 0 0 0 1px var(--bez-dark), inset 0 2px 4px rgba(255,255,255,0.3), inset 0 -2px 4px rgba(0,0,0,0.5), 0 20px 60px rgba(0,0,0,0.7), 0 0 100px rgba(201,168,76,0.08); }
+}
+
+.watch-stage:hover .watch-casing {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+/* ── Tick-tock CSS animation for hands (fallback visual) ── */
+@keyframes tick-second {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .app {
+    padding: 1.5rem 0.75rem 2rem;
+    gap: 1.5rem;
+  }
+
+  .controls {
+    padding: 1.5rem;
+    gap: 1.2rem 1.5rem;
+  }
+
+  .bezel-buttons,
+  .numeral-buttons {
+    flex-wrap: wrap;
+  }
+
+  .digital-time {
+    font-size: clamp(2rem, 10vw, 3rem);
+  }
+}
+
+@media (min-width: 900px) {
+  .main {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 3rem;
+  }
+
+  .watch-stage {
+    flex-shrink: 0;
+  }
+
+  .digital-panel,
+  .controls {
+    flex: 1 1 300px;
+    max-width: 340px;
+  }
+
+  .digital-panel {
+    text-align: left;
+    padding-top: 2rem;
+  }
+
+  .digital-meta {
+    justify-content: flex-start;
+  }
+
+  .controls {
+    justify-content: flex-start;
+    align-self: flex-start;
+  }
+}
+
+/* ── Smooth hand transition ── */
+#hourHand,
+#minuteHand {
+  transition: none; /* handled by JS */
+}
+
+/* ── Loading shimmer (optional) ── */
+@keyframes shimmer {
+  0%   { opacity: 0.5; }
+  50%  { opacity: 1; }
+  100% { opacity: 0.5; }
+}

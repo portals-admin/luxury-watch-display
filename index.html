@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chrono Luxe — Luxury Watch Display</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Ambient background orbs -->
+  <div class="bg-orb bg-orb--1"></div>
+  <div class="bg-orb bg-orb--2"></div>
+  <div class="bg-orb bg-orb--3"></div>
+
+  <div class="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <span class="brand__diamond">◆</span>
+        <span class="brand__name">CHRONO LUXE</span>
+        <span class="brand__diamond">◆</span>
+      </div>
+      <p class="brand__tagline">Swiss Precision · Timeless Elegance</p>
+    </header>
+
+    <!-- Main content -->
+    <main class="main">
+
+      <!-- Watch container -->
+      <div class="watch-stage">
+
+        <!-- Watch outer casing -->
+        <div class="watch-casing" id="watchCasing">
+
+          <!-- Crown (winding knob) -->
+          <div class="crown crown--top"></div>
+          <div class="crown crown--right"></div>
+
+          <!-- Pusher buttons -->
+          <div class="pusher pusher--top"></div>
+          <div class="pusher pusher--bottom"></div>
+
+          <!-- Watch crystal / face -->
+          <div class="watch-crystal">
+
+            <!-- SVG Watch Face -->
+            <svg class="watch-face" id="watchFace" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+
+                <!-- Bezel gradient -->
+                <radialGradient id="bezGrad" cx="40%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#f5e6c8" />
+                  <stop offset="25%" stop-color="#c9a84c" />
+                  <stop offset="50%" stop-color="#8b6914" />
+                  <stop offset="75%" stop-color="#c9a84c" />
+                  <stop offset="100%" stop-color="#7a5c10" />
+                </radialGradient>
+
+                <!-- Dial gradient -->
+                <radialGradient id="dialGrad" cx="50%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#1a1a2e" />
+                  <stop offset="60%" stop-color="#0d0d1a" />
+                  <stop offset="100%" stop-color="#080810" />
+                </radialGradient>
+
+                <!-- Crystal reflection -->
+                <radialGradient id="crystalGrad" cx="35%" cy="25%" r="70%">
+                  <stop offset="0%" stop-color="rgba(255,255,255,0.18)" />
+                  <stop offset="40%" stop-color="rgba(255,255,255,0.04)" />
+                  <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+                </radialGradient>
+
+                <!-- Hour hand gradient -->
+                <linearGradient id="hourHandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#8b6914" />
+                  <stop offset="30%" stop-color="#f5e6c8" />
+                  <stop offset="50%" stop-color="#fdf3d0" />
+                  <stop offset="70%" stop-color="#f5e6c8" />
+                  <stop offset="100%" stop-color="#8b6914" />
+                </linearGradient>
+
+                <!-- Minute hand gradient -->
+                <linearGradient id="minHandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#8b6914" />
+                  <stop offset="30%" stop-color="#f5e6c8" />
+                  <stop offset="50%" stop-color="#fdf3d0" />
+                  <stop offset="70%" stop-color="#f5e6c8" />
+                  <stop offset="100%" stop-color="#8b6914" />
+                </linearGradient>
+
+                <!-- Second hand gradient -->
+                <linearGradient id="secHandGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#e63946" />
+                  <stop offset="100%" stop-color="#c1121f" />
+                </linearGradient>
+
+                <!-- Lume glow filter -->
+                <filter id="lumeGlow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="1.5" result="blur" />
+                  <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                </filter>
+
+                <!-- Hour hand shadow -->
+                <filter id="handShadow">
+                  <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="rgba(0,0,0,0.6)" />
+                </filter>
+
+                <!-- Center jewel gradient -->
+                <radialGradient id="jewelGrad" cx="35%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#f5e6c8" />
+                  <stop offset="40%" stop-color="#c9a84c" />
+                  <stop offset="100%" stop-color="#5c3d0a" />
+                </radialGradient>
+
+                <!-- Subdial gradient -->
+                <radialGradient id="subdialGrad" cx="50%" cy="40%" r="60%">
+                  <stop offset="0%" stop-color="#1e1e32" />
+                  <stop offset="100%" stop-color="#0d0d1a" />
+                </radialGradient>
+
+                <!-- Clip paths -->
+                <clipPath id="faceClip">
+                  <circle cx="200" cy="200" r="176" />
+                </clipPath>
+
+              </defs>
+
+              <!-- ── Outer bezel ── -->
+              <circle cx="200" cy="200" r="198" fill="url(#bezGrad)" />
+              <circle cx="200" cy="200" r="193" fill="none" stroke="#5c3d0a" stroke-width="1" />
+              <circle cx="200" cy="200" r="180" fill="none" stroke="#f5e6c8" stroke-width="0.5" opacity="0.4" />
+
+              <!-- Bezel tick marks (60) -->
+              <g id="bezelTicks"></g>
+
+              <!-- ── Dial / face ── -->
+              <circle cx="200" cy="200" r="176" fill="url(#dialGrad)" />
+
+              <!-- Dial texture rings -->
+              <circle cx="200" cy="200" r="170" fill="none" stroke="rgba(201,168,76,0.08)" stroke-width="1" />
+              <circle cx="200" cy="200" r="140" fill="none" stroke="rgba(201,168,76,0.06)" stroke-width="0.5" />
+
+              <!-- ── Minute track ── -->
+              <g id="minuteTrack"></g>
+
+              <!-- ── Hour indices ── -->
+              <g id="hourIndices"></g>
+
+              <!-- ── Roman numerals ── -->
+              <g id="romanNumerals" class="roman-numerals"></g>
+
+              <!-- ── Brand text ── -->
+              <text x="200" y="148" class="brand-text" text-anchor="middle">CHRONO LUXE</text>
+              <text x="200" y="163" class="brand-sub" text-anchor="middle">SWISS MADE</text>
+
+              <!-- ── Date window ── -->
+              <g id="dateWindow">
+                <rect x="248" y="189" width="26" height="22" rx="3" fill="#0d0d1a" stroke="#c9a84c" stroke-width="1" />
+                <text id="dateText" x="261" y="205" class="date-text" text-anchor="middle">15</text>
+              </g>
+
+              <!-- ── Sub-dial (seconds) at 6 o'clock ── -->
+              <g id="subdial" transform="translate(200,290)">
+                <circle cx="0" cy="0" r="30" fill="url(#subdialGrad)" stroke="#c9a84c" stroke-width="0.8" opacity="0.7" />
+                <!-- Sub-dial tick marks -->
+                <g id="subdialTicks"></g>
+                <!-- Sub-dial second hand -->
+                <line id="subdialHand" x1="0" y1="8" x2="0" y2="-22"
+                      stroke="#c9a84c" stroke-width="1" stroke-linecap="round"
+                      transform="rotate(0)" />
+                <circle cx="0" cy="0" r="2.5" fill="#c9a84c" />
+              </g>
+
+              <!-- ── Watch hands ── -->
+              <g id="hands" clip-path="url(#faceClip)">
+
+                <!-- Hour hand -->
+                <g id="hourHand" transform="rotate(0, 200, 200)">
+                  <rect x="196.5" y="110" width="7" height="100" rx="3.5"
+                        fill="url(#hourHandGrad)" filter="url(#handShadow)" />
+                  <!-- Lume pip -->
+                  <rect x="198" y="125" width="4" height="18" rx="2"
+                        fill="#b8f5a0" opacity="0.7" filter="url(#lumeGlow)" />
+                </g>
+
+                <!-- Minute hand -->
+                <g id="minuteHand" transform="rotate(0, 200, 200)">
+                  <rect x="197.5" y="74" width="5" height="136" rx="2.5"
+                        fill="url(#minHandGrad)" filter="url(#handShadow)" />
+                  <!-- Lume pip -->
+                  <rect x="198.5" y="88" width="3" height="22" rx="1.5"
+                        fill="#b8f5a0" opacity="0.7" filter="url(#lumeGlow)" />
+                </g>
+
+                <!-- Second hand -->
+                <g id="secondHand" transform="rotate(0, 200, 200)">
+                  <!-- Counterweight -->
+                  <rect x="199" y="208" width="2" height="30" rx="1"
+                        fill="url(#secHandGrad)" filter="url(#handShadow)" />
+                  <!-- Main sweep -->
+                  <rect x="199.3" y="80" width="1.4" height="128" rx="0.7"
+                        fill="url(#secHandGrad)" filter="url(#handShadow)" />
+                  <!-- Lollipop -->
+                  <circle cx="200" cy="220" r="4" fill="#e63946" stroke="#c1121f" stroke-width="0.5" />
+                </g>
+
+              </g>
+
+              <!-- ── Center jewel ── -->
+              <circle cx="200" cy="200" r="7" fill="url(#jewelGrad)" />
+              <circle cx="200" cy="200" r="4" fill="#c9a84c" />
+              <circle cx="200" cy="200" r="2" fill="#f5e6c8" />
+
+              <!-- ── Crystal reflection overlay ── -->
+              <ellipse cx="165" cy="155" rx="80" ry="55"
+                       fill="url(#crystalGrad)"
+                       transform="rotate(-20, 165, 155)"
+                       clip-path="url(#faceClip)" />
+
+            </svg>
+
+          </div><!-- /watch-crystal -->
+        </div><!-- /watch-casing -->
+
+        <!-- Watch strap -->
+        <div class="strap strap--top"></div>
+        <div class="strap strap--bottom"></div>
+
+      </div><!-- /watch-stage -->
+
+      <!-- Digital readout -->
+      <div class="digital-panel">
+        <div class="digital-time" id="digitalTime">12:00:00</div>
+        <div class="digital-meta">
+          <span id="ampm" class="ampm">AM</span>
+          <span class="separator">·</span>
+          <span id="dayName" class="day-name">Sunday</span>
+          <span class="separator">·</span>
+          <span id="fullDate" class="full-date">March 15, 2026</span>
+        </div>
+      </div>
+
+      <!-- Controls panel -->
+      <div class="controls">
+
+        <!-- Theme selector -->
+        <div class="control-group">
+          <label class="control-label">DIAL THEME</label>
+          <div class="theme-buttons">
+            <button class="theme-btn theme-btn--midnight active" data-theme="midnight" title="Midnight Blue" aria-label="Midnight theme"></button>
+            <button class="theme-btn theme-btn--onyx" data-theme="onyx" title="Onyx Black" aria-label="Onyx theme"></button>
+            <button class="theme-btn theme-btn--ivory" data-theme="ivory" title="Ivory Pearl" aria-label="Ivory theme"></button>
+            <button class="theme-btn theme-btn--emerald" data-theme="emerald" title="Emerald" aria-label="Emerald theme"></button>
+            <button class="theme-btn theme-btn--burgundy" data-theme="burgundy" title="Burgundy" aria-label="Burgundy theme"></button>
+          </div>
+        </div>
+
+        <!-- Bezel selector -->
+        <div class="control-group">
+          <label class="control-label">BEZEL FINISH</label>
+          <div class="bezel-buttons">
+            <button class="bezel-btn active" data-bezel="gold" title="Yellow Gold" aria-label="Gold bezel">GOLD</button>
+            <button class="bezel-btn" data-bezel="silver" title="Stainless Steel" aria-label="Silver bezel">STEEL</button>
+            <button class="bezel-btn" data-bezel="rose" title="Rose Gold" aria-label="Rose gold bezel">ROSE</button>
+            <button class="bezel-btn" data-bezel="platinum" title="Platinum" aria-label="Platinum bezel">PLAT.</button>
+          </div>
+        </div>
+
+        <!-- Numeral style -->
+        <div class="control-group">
+          <label class="control-label">NUMERAL STYLE</label>
+          <div class="numeral-buttons">
+            <button class="numeral-btn active" data-numerals="roman" aria-label="Roman numerals">Roman</button>
+            <button class="numeral-btn" data-numerals="arabic" aria-label="Arabic numerals">Arabic</button>
+            <button class="numeral-btn" data-numerals="batons" aria-label="Index markers">Batons</button>
+          </div>
+        </div>
+
+        <!-- Time zone -->
+        <div class="control-group">
+          <label class="control-label">TIME ZONE</label>
+          <div class="timezone-wrapper">
+            <select class="timezone-select" id="timezoneSelect">
+              <option value="local">Local Time</option>
+              <option value="UTC">UTC +0 London</option>
+              <option value="America/New_York">UTC -5 New York</option>
+              <option value="America/Chicago">UTC -6 Chicago</option>
+              <option value="America/Denver">UTC -7 Denver</option>
+              <option value="America/Los_Angeles">UTC -8 Los Angeles</option>
+              <option value="Europe/Paris">UTC +1 Paris</option>
+              <option value="Europe/Moscow">UTC +3 Moscow</option>
+              <option value="Asia/Dubai">UTC +4 Dubai</option>
+              <option value="Asia/Kolkata">UTC +5:30 Mumbai</option>
+              <option value="Asia/Singapore">UTC +8 Singapore</option>
+              <option value="Asia/Tokyo">UTC +9 Tokyo</option>
+              <option value="Australia/Sydney">UTC +11 Sydney</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Second hand toggle -->
+        <div class="control-group control-group--inline">
+          <label class="control-label">SWEEP SECONDS</label>
+          <label class="toggle">
+            <input type="checkbox" id="sweepToggle" checked />
+            <span class="toggle__track"></span>
+            <span class="toggle__thumb"></span>
+          </label>
+        </div>
+
+      </div><!-- /controls -->
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Crafted with precision · <span id="footerYear">2026</span></p>
+    </footer>
+
+  </div><!-- /app -->
+
+  <script src="app.js"></script>
+</body>
+</html>
